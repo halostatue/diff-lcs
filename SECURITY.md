@@ -1,4 +1,4 @@
-# diff-lcs Security
+# `diff-lcs` Security
 
 ## LLM-Generated Security Report Policy
 

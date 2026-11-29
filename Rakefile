@@ -1,7 +1,10 @@
+# frozen_string_literal: true
+
 require "rubygems"
 require "hoe"
 require "rake/clean"
 require "rdoc/task"
+require "minitest"
 require "minitest/test_task"
 
 Hoe.plugin :halostatue

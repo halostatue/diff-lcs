@@ -8,10 +8,10 @@ Mario I. Wolczko.
 
 This software is available under three disjunctive licences:
 
-- the MIT license [licenses/MIT.txt](licenses/MIT.txt);
-- the Perl Artistic license [licenses/artistic.txt](licenses/artistic.txt); or
-- the GNU GPL version 2 (or at your option, a later version)
-  ([licenses/COPYING.txt](licenses/COPYING.txt)).
+- the [MIT license](licences/MIT.txt);
+- the [Perl Artistic license](licences/artistic.txt); or
+- the [GNU GPL version 2](licences/COPYING.txt) (or at your option, a later
+  version).
 
 Note that my preference for licensing is the MIT license, but Algorithm::Diff
 was dually originally licensed with the Perl Artistic and the GNU GPL ("the
@@ -31,7 +31,9 @@ certification of the [Developer Certificate of Origin (Version 1.1)][dco].
 Such certification is provided by ensuring that a `Signed-off-by`
 [commit trailer][trailer] is present on every commit:
 
-    Signed-off-by: FirstName LastName <email@example.org>
+```text
+Signed-off-by: FirstName LastName <email@example.org>
+```
 
 The `Signed-off-by` trailer can be automatically added by git with the `-s` or
 `--signoff` option on `git commit`:

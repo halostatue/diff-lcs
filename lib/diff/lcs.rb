@@ -89,24 +89,24 @@ module Diff::LCS
     Diff::LCS.traverse_balanced(self, other, callbacks || Diff::LCS::BalancedCallbacks, &block)
 
   # Attempts to patch `self` with the provided `patchset`. A new sequence based on `self`
-  # and the `patchset` will be created. See Diff::LCS.patch. Attempts to autodiscover the
+  # and the `patchset` will be created. See Diff::LCS.patch. Attempts to auto-discover the
   # direction of the patch.
   def patch(patchset) = Diff::LCS.patch(self, patchset)
   alias_method :unpatch, :patch
 
   # Attempts to patch `self` with the provided `patchset`. A new sequence based on `self`
   # and the `patchset` will be created. See Diff::LCS.patch!. Does no patch direction
-  # autodiscovery.
+  # auto-discovery.
   def patch!(patchset) = Diff::LCS.patch!(self, patchset)
 
-  # Attempts to unpatch `self` with the provided `patchset`. A new sequence based on
+  # Attempts to un-patch `self` with the provided `patchset`. A new sequence based on
   # `self` and the `patchset` will be created. See Diff::LCS.unpatch!. Does no patch
-  # direction autodiscovery.
+  # direction auto-discovery.
   def unpatch!(patchset) = Diff::LCS.unpatch!(self, patchset)
 
   # Attempts to patch `self` with the provided `patchset`, using #patch!. If the sequence
   # this is used on supports #replace, the value of `self` will be replaced. See
-  # Diff::LCS.patch!. Does no patch direction autodiscovery.
+  # Diff::LCS.patch!. Does no patch direction auto-discovery.
   def patch_me(patchset)
     if respond_to? :replace
       replace(patch!(patchset))
@@ -115,9 +115,9 @@ module Diff::LCS
     end
   end
 
-  # Attempts to unpatch `self` with the provided `patchset`, using #unpatch!. If the
+  # Attempts to un-patch `self` with the provided `patchset`, using #unpatch!. If the
   # sequence this is used on supports #replace, the value of `self` will be replaced. See
-  # Diff::LCS#unpatch. Does no patch direction autodiscovery.
+  # Diff::LCS#unpatch. Does no patch direction auto-discovery.
   def unpatch_me(patchset)
     if respond_to? :replace
       replace(unpatch!(patchset))
@@ -163,7 +163,7 @@ module Diff::LCS
     diff_traversal(:diff, seq1, seq2, callbacks || Diff::LCS::DiffCallbacks, &block)
 
   # `sdiff` computes all necessary components to show two sequences and their minimized
-  # differences side by side, just like the Unix utility _sdiff_ does:
+  # differences side by side, just like the Unix utility `sdiff` does:
   #
   #
   # ```
@@ -591,12 +591,12 @@ module Diff::LCS
   # patchset.empty? or patchset.flatten(1).all? { |change| change.unchanged? }
   # ```
   #
-  # ### Patchsets
+  # ### Patch Sets
   #
   # A `patchset` is always an enumerable sequence of changes, hunks of changes, or a mix
   # of the two. A hunk of changes is an enumerable sequence of changes:
   #
-  # ```
+  # ```ruby
   # [ # patchset
   #   # change
   #   [ # hunk
@@ -610,7 +610,6 @@ module Diff::LCS
   # objects. Prior to application, array representations of Diff::LCS::Change objects will
   # be reified.
   def self.patch(src, patchset, direction = nil)
-    # Normalize the patchset.
     has_changes, patchset = Diff::LCS::Internals.analyze_patchset(patchset)
 
     return src.respond_to?(:dup) ? src.dup : src unless has_changes
@@ -659,9 +658,8 @@ module Diff::LCS
           res << el
           b_j += 1
         when "="
-          # This only appears in sdiff output with the SDiff callback.
-          # Therefore, we only need to worry about dealing with a single
-          # element.
+          # This only appears in `sdiff` output with the `SDiff` callback. Therefore, we
+          # only need to worry about dealing with a single element.
           res << el
 
           a_i += 1
@@ -710,11 +708,11 @@ module Diff::LCS
     res
   end
 
-  # Given a patchset, convert the current version to the prior version. Does no
+  # Given a `patchset`, convert the current version to the prior version. Does no
   # auto-discovery.
   def self.unpatch!(src, patchset) = patch(src, patchset, :unpatch)
 
-  # Given a patchset, convert the current version to the next version. Does no
+  # Given a `patchset`, convert the current version to the next version. Does no
   # auto-discovery.
   def self.patch!(src, patchset) = patch(src, patchset, :patch)
 end

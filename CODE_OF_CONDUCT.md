@@ -43,7 +43,7 @@ Conduct.
    unnecessary personal attention after any clear request to stop.
 2. **Character attacks.** Making insulting, demeaning, or pejorative comments
    directed at a community member or group of people.
-3. **Stereotyping or discrimination.** Characterizing anyone’s personality or
+3. **Stereotyping or discrimination.** Characterizing anyone's personality or
    behavior on the basis of immutable identities or traits.
 4. **Sexualization.** Behaving in a way that would generally be considered
    inappropriately intimate in the context or purpose of the community.
@@ -72,8 +72,8 @@ violation, and this Code of Conduct reinforces encouraged behaviors and norms
 that can help avoid conflicts and minimize harm.
 
 When an incident does occur, it is important to report it promptly. To report
-a possible violation, create a [private security advisory][advisory]
-— violations of this code of conduct are considered security vulnerabilities.
+a possible violation, create a [private security advisory][advisory] —
+violations of this code of conduct are considered security vulnerabilities.
 
 Community Moderators take reports of violations seriously and will make every
 effort to respond in a timely manner. They will investigate all reports of
@@ -161,7 +161,7 @@ For answers to common questions about Contributor Covenant, see the FAQ at
 <https://www.contributor-covenant.org/translations>. Additional enforcement
 and community guideline resources can be found at
 <https://www.contributor-covenant.org/resources>. The enforcement ladder was
-inspired by the work of [Mozilla’s code of conduct team][inclusion].
+inspired by the work of [Mozilla's code of conduct team][inclusion].
 
 [advisory]: https://github.com/halostatue/diff-lcs/security/advisories/new
 [inclusion]: https://github.com/mozilla/inclusion
