@@ -92,11 +92,10 @@ Perl version [Algorithm::Diff 1.15][perl]. `Diff::LCS#sdiff` and
 `Diff::LCS#traverse_balanced` were originally written for the Perl version by
 Mike Schilli.
 
-The algorithm is described in <em>A Fast Algorithm for Computing Longest
-Common Subsequences</em>, CACM, vol.20, no.5, pp.350-353, May 1977, with a few
-minor improvements to improve the speed. A simplified description of the
-algorithm, originally written for the Perl version, was written by Mark-Jason
-Dominus.
+The algorithm is described in _A Fast Algorithm for Computing Longest Common
+Subsequences_, CACM, vol.20, no.5, pp.350-353, May 1977, with a few minor
+improvements to improve the speed. A simplified description of the algorithm,
+originally written for the Perl version, was written by Mark-Jason Dominus.
 
 [ci-workflow]: https://github.com/halostatue/diff-lcs/actions/workflows/ci.yml
 [coveralls]: https://coveralls.io/github/halostatue/diff-lcs?branch=main

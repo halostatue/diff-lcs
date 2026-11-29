@@ -257,22 +257,14 @@ module Diff::LCS::Internals # :nodoc:
     hunks
   end
 
-  # This method will analyze the provided patchset to provide a single-pass normalization
-  # (conversion of the array form of Diff::LCS::Change objects to the object form of same)
-  # and detection of whether the patchset represents changes to be made.
+  # This method will analyze the provided `patchset` to provide a single-pass
+  # normalization (conversion of the array form of Diff::LCS::Change objects to the object
+  # form of same) and detection of whether the `patchset` represents changes to be made.
   def self.analyze_patchset(patchset, depth = 0)
     fail "Patchset too complex" if depth > 1
 
     has_changes = false
     new_patchset = []
-
-    # Format:
-    # [ # patchset
-    #   # hunk (change)
-    #   [ # hunk
-    #     # change
-    #   ]
-    # ]
 
     patchset.each do |hunk|
       case hunk
@@ -298,7 +290,7 @@ module Diff::LCS::Internals # :nodoc:
     [has_changes, new_patchset]
   end
 
-  # Examine the patchset and the source to see in which direction the patch should be
+  # Examine the `patchset` and the source to see in which direction the patch should be
   # applied.
   #
   # WARNING: By default, this examines the whole patch, so this could take some time. This

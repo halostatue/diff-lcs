@@ -264,7 +264,7 @@ class Diff::LCS::Hunk
     # `outlist` starts containing the hunk of the old file. Removing an item just means
     # putting a '-' in front of it. Inserting an item requires getting it from the new
     # file and splicing it in. We splice in `num_added` items. Remove blocks use
-    # `num_added` because splicing changed the length of outlist.
+    # `num_added` because splicing changed the length of output list.
     #
     # We remove `num_removed` items. Insert blocks use `num_removed` because their item
     # numbers -- corresponding to positions in the NEW file -- don't take removed items

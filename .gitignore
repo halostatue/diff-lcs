@@ -1,4 +1,5 @@
 *.gem
+.kiro/
 .bundle/
 .byebug_history
 .rake_tasks~
@@ -15,4 +16,5 @@
 /vendor/
 /website/index.html
 Gemfile.lock
-.ruby*
+/.ruby-lsp/
+/.config/styles/config/grammars/

@@ -128,12 +128,12 @@ class Diff::LCS::ContextChange
   # Returns the new element being changed.
   attr_reader :new_element
 
+  # Returns a new frozen ContextChange. `action` must be one of Change::VALID_ACTIONS,
+  # and each position must be an Integer or `nil`.
+  #
   # :call-seq:
   #   new(action, old_position, old_element, new_position, new_element) -> context_change
   #   new(action:, old_position:, old_element:, new_position:, new_element:) -> context_change
-  #
-  # Returns a new frozen ContextChange. `action` must be one of Change::VALID_ACTIONS,
-  # and each position must be an Integer or `nil`.
   def initialize(action = NO_ARGUMENT, old_position = NO_ARGUMENT, old_element = NO_ARGUMENT, new_position = NO_ARGUMENT, new_element = NO_ARGUMENT)
     if NO_ARGUMENT.equal?(new_element)
       action, old_position, old_element, new_position, new_element =

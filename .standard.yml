@@ -8,4 +8,4 @@ ignore:
   - pkg/**/*
 
 plugins:
-  - rubocop-thread_safety
+  - standard-thread_safety

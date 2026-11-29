@@ -1,24 +1,29 @@
 # Changelog
 
-## NEXT / 2026-11-DD
+## 2.1.0 / 2026-11-29
 
-- Clément Joubert ([@czj][gh-user-czj]) moved the hunk merging and output of
-  `Diff::LCS::Ldiff` to `Diff::LCS::Hunk`, so that it can be used without
-  `bin/ldiff`: `Diff::LCS::Hunk.from_diff` returns the merged hunks for two
-  sequences of lines and `Diff::LCS::Hunk.diff` returns the diff in the old,
-  unified, or context format, with 3 lines of context by default.
-  `Diff::LCS::Hunk#diff(:old)` now writes each change of a hunk on its own, so
-  it is also correct for hunks with context. `ldiff` output is unchanged.
-  [#46][issue-46], [#242][pull-242]
+There are minor **breaking change** in this release, but they are considered
+to be unlikely to be encountered and nothing in RSpec appears to encounter
+these issues. Because `Diff::LCS::Change` and `Diff::LCS::ContextChange` were
+made plain frozen classes instead of `Data` instances:
 
-- Clément Joubert ([@czj][gh-user-czj]) fixed `ldiff -c` output with more than
-  one hunk: when a hunk ended with lines from the new file, the separator of
-  the next hunk was written on the same line as the last line. [#241][pull-241]
+- `to_s`, `pp` and `ContextChange#inspect` drop the `data` prefix;
+- keyword names must be Symbols;
+- a subclass overriding `initialize` with keyword parameters can no longer be
+  built positionally; and
+- a `Marshal` or YAML dump made with 2.0.x no longer loads.
 
-- Clément Joubert ([@czj][gh-user-czj]) fixed `Diff::LCS::Ldiff.run` reading
-  the file names from `ARGV` instead of its `args`, and `-` from `$stdin`
-  instead of its `input`, so it can be called with any array and input.
-  [#236][issue-236]
+Clément Joubert contributed a number of amazing changes to this release. It
+would not have happened without his contributions!
+
+### Deprecations
+
+- Deprecate the extension of Array and String by requiring `diff/lcs/array` or
+  `diff/lcs/string`. These files will go away with the next major version. As
+  of this version, a warning will be emitted. (This should have happened for
+  2.0, but I forgot.)
+
+### Correctness
 
 - Added a guard test suite showing that Unicode NFC and NFD forms compare
   differently. [#234][pull-234]
@@ -26,25 +31,44 @@
 - Clarified the licence for diff-lcs, based on [#221][pull-221] by James
   Thompson. [#231][pull-231]
 
-- Clément Joubert ([@czj][gh-user-czj]) sped up and reduced allocations in
-  `diff`, `sdiff` and `lcs` without affecting output. The LCS core skips
-  redundant threshold updates and the links they allocated, and strings are
-  split into code points once instead of allocating on every access.
-  `diff` and `sdiff` build their default results without traversal events.
-  [#230][pull-230]
+### `ldiff` Improvements
 
-- Clément Joubert ([@czj][gh-user-czj]) made `Diff::LCS::Change` and
-  `Diff::LCS::ContextChange` plain frozen classes with the API they had as
-  `Data` classes, so building one allocates a single object: on line diffs
-  with YJIT, `sdiff` runs more than twice as fast and `traverse_balanced`
-  1.7 times as fast. They are no longer `Data` instances, `to_s`, `pp` and
-  `ContextChange#inspect` drop the `data` prefix, keyword names must be
-  Symbols, a subclass overriding `initialize` with keyword parameters can no
-  longer be built positionally, and a `Marshal` or YAML dump made with 2.0.x
-  no longer loads. [#235][pull-235]
+All of these changes were made by Clément Joubert.
 
-- Clément Joubert ([@czj][gh-user-czj]) fixed `ldiff -q` reporting two
-  identical binary files as different. [#237][issue-237]
+- The hunk merging and output of `Diff::LCS::Ldiff` was moved to
+  `Diff::LCS::Hunk`, so that it can be used without `bin/ldiff`.
+  `Diff::LCS::Hunk.from_diff` returns the merged hunks for two sequences of
+  lines and `Diff::LCS::Hunk.diff` returns the diff in the old, unified, or
+  context format, with 3 lines of context by default.
+  `Diff::LCS::Hunk#diff(:old)` now writes each change of a hunk on its own, so
+  it is also correct for hunks with context. `ldiff` output is unchanged.
+  [#46][issue-46], [#242][pull-242]
+
+- The `ldiff -c` output was fixed when there is more than one hunk. When a
+  hunk ended with lines from the new file, the separator of the next hunk was
+  written on the same line as the last line. [#241][pull-241]
+
+- `Diff::LCS::Ldiff.run` read the filenames the file names from `ARGV` instead
+  of its `args`, and `-` from `$stdin` instead of its `input`. This is fixed,
+  so it can be called with any array and input. [#236][issue-236]
+
+- `ldiff -q` incorrectly reported two identical binary files as different.
+  [#237][issue-237]
+
+### Performance Improvements
+
+All of these changes were made by Clément Joubert.
+
+- Sped up and reduced allocations in `diff`, `sdiff` and `lcs` without
+  affecting output. The LCS core skips redundant threshold updates and the
+  links they allocated, and strings are split into code points once instead of
+  allocating on every access. `diff` and `sdiff` build their default results
+  without traversal events. [#230][pull-230]
+
+- `Diff::LCS::Change` and `Diff::LCS::ContextChange` were made plain frozen
+  classes with the API they had as `Data` classes, so building one allocates a
+  single object: on line diffs with YJIT, `sdiff` runs more than twice as fast
+  and `traverse_balanced` 1.7 times as fast. [#235][pull-235]
 
 ## 2.0.0 / 2026-02-01
 
@@ -177,7 +201,7 @@ This release has significant **breaking changes**.
 - Justin Steele converted the licence file to Markdown. [#84][pull-84]
 
 - Updated the gem SPDX identifier for GPL 2.0 or later, resolving
-  [#86][pull-86] by Vit Ondruch.
+  [#86][pull-86] by Vít Ondruch.
 
 - Resolve a potential security issue with `ldiff` in its use of `IO.read`
   instead of `File.read`. [#91][issue-91]
@@ -217,7 +241,7 @@ This release has significant **breaking changes**.
   - Clarified the purpose of a threshold test in calculation of LCS.
     [#72][pull-72], [#80][pull-80]
 
-- Removed autotest directory
+- Removed `autotest` directory
 
 ## 1.4.4 / 2020-07-01
 
@@ -298,7 +322,7 @@ This release has significant **breaking changes**.
 - Ruby versions lower than 2.4 are soft-deprecated and will not be run as part
   of the CI process any longer.
 
-- Akinora MUSHA (knu) added the ability for `Diff::LCS::Change` objects to be
+- Akinora Musha (@knu) added the ability for `Diff::LCS::Change` objects to be
   implicitly treated arrays. Originally provided as pull request
   [#47][pull-47], but it introduced a number of test failures as documented in
   [#48][issue-48], and remediation of `Diff::LCS` itself was introduced in
@@ -438,12 +462,12 @@ This release has significant **breaking changes**.
   - Resolved issue [#2][issue-02] by handling `string[string.size, 1]`
     properly (it returns `""` not `nil`).
 
-  - Michael Granger (ged) fixed an implementation error in `Diff::LCS::Change`
-    and added specs in pull request [#8][pull-08]. Thanks!
+  - Michael Granger (@ged) fixed an implementation error in
+    `Diff::LCS::Change` and added specs in pull request [#8][pull-08]. Thanks!
 
   - Made the code auto-testable.
 
-  - Vít Ondruch (voxik) provided the latest version of the GPL2 license file
+  - Vít Ondruch (@voxik) provided the latest version of the GPL2 license file
     in pull request [#10][pull-10]. Thanks!
 
   - Fixed a documentation issue with the include-able versions of `#patch!`

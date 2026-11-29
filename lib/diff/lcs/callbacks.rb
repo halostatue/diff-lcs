@@ -234,7 +234,7 @@ end
 # old and new objects will be presented for both changed <strong>and unchanged</strong>
 # objects. `nil` will be substituted for a discarded object.
 #
-# The diffset produced by this callback, when provided to Diff::LCS#sdiff, will compute
+# The diff set produced by this callback, when provided to Diff::LCS#sdiff, will compute
 # and display the necessary components to show two sequences and their minimized
 # differences side by side, just like the Unix utility `sdiff`.
 #
