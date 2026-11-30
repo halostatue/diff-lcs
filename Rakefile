@@ -82,6 +82,7 @@ RDoc::Task.new do |config|
   config.rdoc_files = hoe.spec.require_paths + hoe.spec.extra_rdoc_files -
     FileList["integration/golden/*.txt", "Manifest.txt"].to_a
   config.markup = "markdown"
+  config.options << "--encoding=UTF-8"
 end
 task docs: :rerdoc
 
