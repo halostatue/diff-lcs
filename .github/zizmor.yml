@@ -4,8 +4,8 @@ rules:
       - publish-gem.yml:58 # publish-gem adds and pushes a tag.
   adhoc-packages:
     ignore:
-      - ci.yml:134 # This is required because rspec is no longer a dependency.
-      - ci.yml:188 # This is required because rspec is no longer a dependency.
-      - ci.yml:243 # This is required because rspec is no longer a dependency.
-      - ci.yml:296 # This is required because rspec is no longer a dependency.
-      - ci.yml:349 # This is required because rspec is no longer a dependency.
+      - ci.yml:139 # This is required because rspec is no longer a dependency.
+      - ci.yml:193 # This is required because rspec is no longer a dependency.
+      - ci.yml:254 # This is required because rspec is no longer a dependency.
+      - ci.yml:307 # This is required because rspec is no longer a dependency.
+      - ci.yml:360 # This is required because rspec is no longer a dependency.
