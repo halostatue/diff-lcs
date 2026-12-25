@@ -386,7 +386,21 @@ module Diff::LCS::Internals # :nodoc:
           :patch
         end
       else
-        fail "The provided patchset does not appear to apply to the provided enumerable as either source or destination value."
+        # As many matches on each side: a side fits when it has no misses at all. The count
+        # above leaves out a "!" change which misses on one side only.
+        replaced = patchset.first(count).select { |change|
+          change.is_a?(Diff::LCS::ContextChange) && change.changed?
+        }
+        left_fits = left_miss.zero? &&
+          replaced.all? { |change| src[change.old_position] == change.old_element }
+        right_fits = right_miss.zero? &&
+          replaced.all? { |change| src[change.new_position] == change.new_element }
+
+        if left_fits == right_fits
+          fail "The provided patchset does not appear to apply to the provided enumerable as either source or destination value."
+        end
+
+        left_fits ? :patch : :unpatch
       end
     end
   end

@@ -1,5 +1,11 @@
 # Changelog
 
+## NEXT / YYYY-MM-DD
+
+- Clément Joubert ([@czj][gh-user-czj]) fixed `Diff::LCS.patch` raising "The
+  provided patchset does not appear to apply" on some valid patch sets,
+  when as many changes matched the source as the destination. [#246][pull-246]
+
 ## 2.1.0 / 2026-11-29
 
 There are minor **breaking change** in this release, but they are considered
@@ -651,6 +657,7 @@ This release has significant **breaking changes**.
 [pull-235]: https://github.com/halostatue/diff-lcs/pull/235
 [pull-241]: https://github.com/halostatue/diff-lcs/pull/241
 [pull-242]: https://github.com/halostatue/diff-lcs/pull/242
+[pull-246]: https://github.com/halostatue/diff-lcs/pull/246
 [rspec-expectations#200]: https://github.com/rspec/rspec-expectations/pull/200
 [rspec-expectations#219]: https://github.com/rspec/rspec-expectations/issues/219
 [rspec-expectations#238]: https://github.com/rspec/rspec-expectations/issues/238
