@@ -1,5 +1,12 @@
 # Changelog
 
+## NEXT / YYYY-MM-DD
+
+- Clément Joubert ([@czj][gh-user-czj]) documented how to group adjacent
+  `sdiff` changes with `Enumerable#chunk_while` and build an HTML diff from
+  them. The README no longer mentions the HTML output removed in 2.0.0 nor the
+  removed `Diff::LCS.LCS`. [#16][issue-16], [#41][issue-41], [#245][pull-245]
+
 ## 2.1.0 / 2026-11-29
 
 There are minor **breaking change** in this release, but they are considered
@@ -583,10 +590,12 @@ This release has significant **breaking changes**.
 [issue-05]: https://github.com/halostatue/diff-lcs/issues/5
 [issue-06]: https://github.com/halostatue/diff-lcs/issues/6
 [issue-12]: https://github.com/halostatue/diff-lcs/issues/12
+[issue-16]: https://github.com/halostatue/diff-lcs/issues/16
 [issue-21]: https://github.com/halostatue/diff-lcs/issues/21
 [issue-33]: https://github.com/halostatue/diff-lcs/issues/33
 [issue-35]: https://github.com/halostatue/diff-lcs/issues/35
 [issue-38]: https://github.com/halostatue/diff-lcs/issues/38
+[issue-41]: https://github.com/halostatue/diff-lcs/issues/41
 [issue-43]: https://github.com/halostatue/diff-lcs/issues/43
 [issue-44]: https://github.com/halostatue/diff-lcs/issues/44
 [issue-46]: https://github.com/halostatue/diff-lcs/issues/46
@@ -651,6 +660,7 @@ This release has significant **breaking changes**.
 [pull-235]: https://github.com/halostatue/diff-lcs/pull/235
 [pull-241]: https://github.com/halostatue/diff-lcs/pull/241
 [pull-242]: https://github.com/halostatue/diff-lcs/pull/242
+[pull-245]: https://github.com/halostatue/diff-lcs/pull/245
 [rspec-expectations#200]: https://github.com/rspec/rspec-expectations/pull/200
 [rspec-expectations#219]: https://github.com/rspec/rspec-expectations/issues/219
 [rspec-expectations#238]: https://github.com/rspec/rspec-expectations/issues/238

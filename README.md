@@ -13,8 +13,8 @@
 ## Description
 
 Diff::LCS computes the difference between two Enumerable sequences using the
-McIlroy-Hunt longest common subsequence (LCS) algorithm. It includes utilities
-to create a simple HTML diff output format and a standard diff-like tool.
+McIlroy-Hunt longest common subsequence (LCS) algorithm. It includes a
+standard diff-like tool, `ldiff`.
 
 This is release 2.0, which has significant breaking changes (removal of
 deprecations and workarounds) and requires at least Ruby 3.2 or higher. See
@@ -46,7 +46,7 @@ require 'diff/lcs'
 seq1 = %w(a b c e h j l m n p)
 seq2 = %w(b c d e f j k l m r s t)
 
-lcs = Diff::LCS.LCS(seq1, seq2)
+lcs = Diff::LCS.lcs(seq1, seq2)
 diffs = Diff::LCS.diff(seq1, seq2)
 sdiff = Diff::LCS.sdiff(seq1, seq2)
 seq = Diff::LCS.traverse_sequences(seq1, seq2, callback_obj)
@@ -81,6 +81,44 @@ set of data. While it is theoretically possible to generate a diff for an
 unordered hash, it will only be meaningful if the enumeration of the hashes is
 consistent. In general, this will mean that containers that behave like String
 or Array will perform best.
+
+### Grouped Changes and HTML Output
+
+`Diff::LCS.sdiff` returns one change per element: 3 added words means 3
+changes. Use `Enumerable#chunk_while` to group them and show a single
+insertion.
+
+There is no HTML output in Diff::LCS, because everyone wants a different
+markup. A simple one only takes a few lines:
+
+```ruby
+require 'cgi/escape'
+require 'diff/lcs'
+
+def html_diff(old_text, new_text)
+  # Compare words, each with the space before it.
+  seq1 = old_text.split(/(?<=\S)(?=\s)/)
+  seq2 = new_text.split(/(?<=\S)(?=\s)/)
+
+  Diff::LCS.sdiff(seq1, seq2)
+    .chunk_while { |a, b| a.unchanged? == b.unchanged? }
+    .map { |changes|
+      old_html = CGI.escapeHTML(changes.map(&:old_element).join)
+      next old_html if changes.first.unchanged?
+
+      new_html = CGI.escapeHTML(changes.map(&:new_element).join)
+      del = "<del>#{old_html}</del>" unless old_html.empty?
+      ins = "<ins>#{new_html}</ins>" unless new_html.empty?
+      "#{del}#{ins}"
+    }
+    .join
+end
+
+html_diff('The fox jumps over the dog', 'The quick brown fox leaps over the dog')
+# => "The<ins> quick brown</ins> fox<del> jumps</del><ins> leaps</ins> over the dog"
+```
+
+To compare lines instead of words, use `String#lines` for both sequences.
 
 ## History
 
